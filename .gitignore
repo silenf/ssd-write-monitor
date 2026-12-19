@@ -1,0 +1,11 @@
+/target/
+/dist/
+*.log
+/.superpowers/
+/.DS_Store
+/logs/
+/exports/
+/proc-*.csv
+/procs-*.csv
+/disk-*.csv
+/sessions.jsonl

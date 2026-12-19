@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>SSD Write Monitor</title>
+  <desc>A copper solid-state drive with an inset write pulse and a single illuminated status lamp.</desc>
+  <defs>
+    <linearGradient id="case" x2=".6" y2="1">
+      <stop stop-color="#334956"/><stop offset=".45" stop-color="#14222d"/><stop offset="1" stop-color="#060c15"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".22" y1="0" x2=".83" y2="1">
+      <stop stop-color="#93aeb8"/><stop offset=".28" stop-color="#344953"/>
+      <stop offset=".72" stop-color="#0a151e"/><stop offset="1" stop-color="#524636"/>
+    </linearGradient>
+    <radialGradient id="bounce" cx=".94" cy=".17" r=".63">
+      <stop stop-color="#fa8742" stop-opacity=".31"/><stop offset="1" stop-color="#f79d53" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="alloy">
+      <stop stop-color="#91a7b1"/><stop offset=".062" stop-color="#455a6b"/>
+      <stop offset=".419" stop-color="#213443"/><stop offset=".48" stop-color="#334954"/>
+      <stop offset=".51" stop-color="#182b38"/><stop offset=".59" stop-color="#0b151f"/>
+      <stop offset=".95" stop-color="#162732"/><stop offset="1" stop-color="#4a5356"/>
+    </linearGradient>
+    <linearGradient id="lip" x2=".91" y2=".5">
+      <stop stop-color="#dff7fb"/><stop offset=".47" stop-color="#7a94a3"/>
+      <stop offset=".66" stop-color="#597481"/><stop offset="1" stop-color="#efbb89"/>
+    </linearGradient>
+    <linearGradient id="copper">
+      <stop stop-color="#ffbe64"/><stop offset=".05" stop-color="#fa8537"/>
+      <stop offset=".39" stop-color="#ee5119"/><stop offset=".46" stop-color="#ff7626"/>
+      <stop offset=".50" stop-color="#ea5314"/><stop offset=".57" stop-color="#ad2e0e"/>
+      <stop offset=".92" stop-color="#cc4614"/><stop offset="1" stop-color="#ff9b38"/>
+    </linearGradient>
+    <linearGradient id="plate" x1=".16" y1=".07" x2=".77" y2=".95">
+      <stop stop-color="#ffe0a5"/><stop offset=".27" stop-color="#ffb250"/>
+      <stop offset=".61" stop-color="#ff832b"/><stop offset="1" stop-color="#ff591e"/>
+    </linearGradient>
+    <linearGradient id="polish" x1=".23" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff0cc"/><stop offset=".54" stop-color="#ffc67b"/><stop offset="1" stop-color="#ff9741"/>
+    </linearGradient>
+    <linearGradient id="trace" x2=".35" y2="1">
+      <stop stop-color="#070d15"/><stop offset="1" stop-color="#222632"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-50%" width="180%" height="230%">
+      <feGaussianBlur stdDeviation="31"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-200%" width="300%" height="500%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <path id="tile" d="M512 20C724 20 830 20 908 86C996 160 1004 252 1004 512C1004 772 996 864 908 938C830 1004 724 1004 512 1004C300 1004 194 1004 116 938C28 864 20 772 20 512C20 252 28 160 116 86C194 20 300 20 512 20Z"/>
+    <path id="face" d="M448 196Q512 162 576 196L838 339C904 375 904 429 838 465L576 608Q512 642 448 608L186 465C120 429 120 375 186 339Z"/>
+    <path id="side" d="M136.5 402V456C136.5 480 153 501 186 519L448 662Q512 696 576 662L838 519C871 501 887.5 480 887.5 456V402Z"/>
+    <path id="pulse" d="M309 404H411L477 306L549 500L615 400H715"/>
+  </defs>
+  <use xlink:href="#tile" fill="url(#case)"/>
+  <use xlink:href="#tile" fill="url(#bounce)" stroke="url(#rim)" stroke-width="8"/>
+  <use xlink:href="#face" transform="translate(0 276)" fill="#00050b" filter="url(#shadow)"/>
+  <g transform="translate(0 181)">
+    <use xlink:href="#side" fill="url(#alloy)" stroke="#111d29" stroke-width="6"/>
+    <use xlink:href="#face" fill="url(#lip)"/>
+    <use xlink:href="#face" transform="translate(0 -9)" fill="#233543"/>
+  </g>
+  <g transform="translate(0 110)">
+    <use xlink:href="#side" fill="url(#alloy)"/>
+    <use xlink:href="#face" fill="url(#lip)"/>
+    <use xlink:href="#face" transform="translate(0 -9)" fill="#152533"/>
+  </g>
+  <g transform="translate(0 22)">
+    <use xlink:href="#side" fill="#100e10"/>
+    <use xlink:href="#face" fill="#281713"/>
+  </g>
+  <use xlink:href="#side" fill="url(#copper)"/>
+  <use xlink:href="#face" fill="url(#plate)" stroke="url(#polish)" stroke-width="7"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#pulse" transform="translate(0 7)" stroke="#ffd28c" stroke-width="52" opacity=".8"/>
+    <use xlink:href="#pulse" stroke="#892f12" stroke-width="54"/>
+    <use xlink:href="#pulse" transform="translate(0 3)" stroke="url(#trace)" stroke-width="49"/>
+    <path d="M705 717L777 678" stroke="#071015" stroke-width="32"/>
+    <path d="M705 717L777 678" stroke="#f6ffac" stroke-width="23" filter="url(#glow)"/>
+    <path d="M705 717L777 678" stroke="#ebffb8" stroke-width="16"/>
+  </g>
+</svg>

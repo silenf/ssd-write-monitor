@@ -1,0 +1,52 @@
+[package]
+name = "disk-write-gui"
+version = "0.10.0"
+edition = "2021"
+description = "Monitor per-process writes and physical disk activity on Windows and macOS"
+license = "Apache-2.0"
+repository = "https://github.com/silenf/ssd-write-monitor"
+publish = false
+
+[[bin]]
+name = "disk-write-gui"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.31"
+csv = "1.3"
+chrono = "0.4"
+serde_json = "1"
+tray-icon = { version = "0.28", default-features = false }
+file_icon_provider = "1.0.3"
+raw-window-handle = "0.6"
+
+[build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+serde = { version = "1", features = ["derive"] }
+wmi = { version = "0.18.4", default-features = false }
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+sysinfo = { version = "0.40.5", default-features = false, features = ["system", "disk"] }
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSWindow", "NSWorkspace"] }
+objc2-foundation = { version = "0.3", features = ["NSURL", "NSString"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

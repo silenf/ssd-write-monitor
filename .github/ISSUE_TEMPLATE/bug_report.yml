@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem with SSD Write Monitor.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use sample data. Remove personal paths, arguments and credentials. Please report [security issues privately](https://github.com/silenf/ssd-write-monitor/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: App version and operating system
+      placeholder: v0.10.0, macOS 15, Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the capture interval and selected time range if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
