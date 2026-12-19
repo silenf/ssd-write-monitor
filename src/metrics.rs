@@ -996,6 +996,19 @@ mod tests {
     }
 
     #[test]
+    fn writer_shares_use_process_bytes_even_when_physical_writes_differ() {
+        for disk in [None, Some(0), Some(25), Some(500)] {
+            let dashboard = build(&set(
+                vec![sample(0, disk, 100, 10.0)],
+                vec![write(0, "a", 60), write(0, "b", 40)],
+            ));
+            assert_eq!(dashboard.summary.proc_total, 100);
+            assert_eq!(dashboard.apps[0].share_pct, 60.0);
+            assert_eq!(dashboard.apps[1].share_pct, 40.0);
+        }
+    }
+
+    #[test]
     fn no_extrapolation_under_thirty_minutes() {
         let data = set(
             vec![

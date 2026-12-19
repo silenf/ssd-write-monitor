@@ -1390,38 +1390,25 @@ impl DiskWriteApp {
 
     fn share_card(&mut self, ui: &mut Ui) {
         ui.spacing_mut().item_spacing.x = 8.0;
-        let visible: Vec<&AppRow> = self
+        let mut visible = self
             .dash
             .apps
             .iter()
-            .filter(|a| !self.ignore_list.contains(&a.name))
-            .collect();
-        let top = visible.first().map(|a| (*a).clone());
+            .filter(|a| !self.ignore_list.contains(&a.name));
+        let top = visible.next().cloned();
         let top_bytes = top.as_ref().map(|a| a.bytes).unwrap_or(0);
-        let disk_total = self.dash.summary.disk_total;
-        let top_share = if disk_total > 0 {
-            100.0 * top_bytes as f64 / disk_total as f64
-        } else {
-            top.as_ref().map(|a| a.share_pct).unwrap_or(0.0)
-        };
-        let next_bytes: u64 = visible.iter().skip(1).take(3).map(|a| a.bytes).sum();
-        let rest = self
-            .dash
-            .summary
-            .proc_total
-            .saturating_sub(top_bytes + next_bytes);
-        let unattributed = disk_total.saturating_sub(self.dash.summary.proc_total);
-        let values = [
-            top_bytes as f64,
-            next_bytes as f64,
-            rest as f64,
-            unattributed as f64,
-        ];
+        // Process I/O can exceed physical writes. Use the Processes table's
+        // denominator for the percentage, legend and every segment of the ring.
+        let top_share = top.as_ref().map_or(0.0, |a| a.share_pct);
+        let total = self.dash.summary.proc_total;
+        let next_bytes: u64 = visible.take(3).map(|a| a.bytes).sum();
+        let rest = total.saturating_sub(top_bytes + next_bytes);
+        let values = [top_bytes as f64, next_bytes as f64, rest as f64];
         summary_panel(ui, |ui| {
             section_header(
                 ui,
                 "Top Writer Share",
-                "Share of total SSD writes from the leading process.",
+                "The leading app’s share of all process writes.",
                 |ui| {
                     widgets::options(ui, "Writer options", |ui| {
                         if let Some(app) = &top {
@@ -1467,9 +1454,9 @@ impl DiskWriteApp {
                     ui.add_space(gap);
                     ui.label(
                         RichText::new(format!(
-                            "{} of {} host writes",
+                            "{} of {} process writes",
                             fmt_bytes(top_bytes),
-                            fmt_bytes(disk_total)
+                            fmt_bytes(total)
                         ))
                         .font(theme::ui(12.0))
                         .color(theme::tint(P.muted, 0.65)),
@@ -1478,11 +1465,10 @@ impl DiskWriteApp {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     let size = theme::vertical(ui, 68.0, 78.0, 80.0);
                     charts::donut_segments(ui, &values, size).on_hover_text(format!(
-                        "Top process: {}\nNext 3: {}\nOther processes: {}\nUnattributed: {}",
+                        "Top process: {}\nNext 3: {}\nOther processes: {}",
                         fmt_bytes(top_bytes),
                         fmt_bytes(next_bytes),
-                        fmt_bytes(rest),
-                        fmt_bytes(unattributed)
+                        fmt_bytes(rest)
                     ));
                 });
             });

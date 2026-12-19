@@ -51,7 +51,7 @@ If Windows cannot register the tray icon, the window stays visible. Use **Minimi
 
 **Physical writes** come from block-device counters across the computer. **Drives** reports capacity for the system volume. On computers with multiple disks, these figures cover different devices. A write can overwrite existing data, so bytes written are not the same as space used or flash wear.
 
-**Process writes** describe activity attributed to each process by the OS. Buffering, cache flushes, device I/O and file system metadata can make these totals disagree with physical writes. Windows also counts some pipe writes. Processes that exit between samples or deny access can be missed. A change in process creation time starts a new baseline even if the PID is reused.
+**Process writes** describe activity attributed to each process by the OS. Buffering, cache flushes, device I/O and file system metadata can make these totals disagree with physical writes. Windows also counts some pipe writes. Both **Top Writer Share** and the **Processes** table divide an application's writes by the total recorded for all processes. Processes that exit between samples or deny access can be missed. A change in process creation time starts a new baseline even if the PID is reused.
 
 - **Windows:** WMI supplies `Win32_Process.WriteTransferCount` and the raw `PhysicalDisk` `_Total`. Rates use the provider's performance clock when available. If `_Total` is absent and only one disk is visible, the app uses it and logs the fallback. Multiple ambiguous instances leave a gap.
 - **macOS:** `proc_pid_rusage` supplies process writes. IOKit supplies block-driver counters. The app counts a driver once even when several APFS volumes share it. A change in the device set requires a new baseline.
