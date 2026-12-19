@@ -19,7 +19,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 binary="$app/Contents/MacOS/disk-write-gui"
 if [ "$#" -eq 3 ] && [ "$1" = "--universal" ]; then
     lipo -create "$2" "$3" -output "$binary"
-    lipo -verify_arch arm64 x86_64 "$binary"
+    lipo "$binary" -verify_arch arm64 x86_64
     chmod 755 "$binary"
     target=universal
 elif [ "$#" -eq 0 ]; then

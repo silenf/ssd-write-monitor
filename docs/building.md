@@ -4,7 +4,7 @@ Use current stable [Rust](https://rustup.rs/) with Cargo, Clippy and rustfmt. Th
 
 ## Windows
 
-With Visual Studio C++ Build Tools and the Windows SDK, use the default MSVC toolchain:
+With Visual Studio C++ Build Tools and the Windows SDK, use the default MSVC toolchain. The x64 target statically links the C runtime so the portable executable can run without a separate Visual C++ Redistributable installation.
 
 ```powershell
 cargo build --release --locked
